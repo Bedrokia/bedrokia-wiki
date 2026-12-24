@@ -22,7 +22,7 @@ def chunks(c):
         return "– | –"
     return f"{fr(moyenne(c,'chunks_par_s'))} | {fr(moyenne(c,'zone_recue_pourcent'),0)} %"
 
-lignes = ["| Scénario | TPS | MSPT moyen | p95 | p99 | Pire tick hors sauvegarde | Tick de sauvegarde | CPU (100 % = 1 cœur) | RAM max | Chunks générés/s | Zone reçue par les explorateurs | Données de jeu |",
+lignes = ["| Scénario | TPS | MSPT moyen | p95 | p99 | Pire tick hors sauvegarde | Tick de sauvegarde (avant correction) | CPU (100 % = 1 cœur) | RAM max | Chunks générés/s | Zone reçue par les explorateurs | Données de jeu |",
           "|" + "---|" * 12]
 for c in essais:
     lignes.append(f"| {nom(c)} | {fr(moyenne(c,'tps'),2)} | {fr(moyenne(c,'mspt_moyen'))} ms | {fr(moyenne(c,'mspt_p95'))} ms | {fr(moyenne(c,'mspt_p99'))} ms "

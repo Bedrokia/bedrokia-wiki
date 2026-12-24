@@ -23,7 +23,7 @@ Mesures du **24 décembre 2026**, Bedrokia **0.1.36**, avec le vrai moteur et de
 | 100 joueurs, 200 mobs et 10 explorateurs | **18 ms**, 2,2 cœurs, 1 Go |
 | Génération de terrain | **45 à 50 chunks par seconde** pour tout le serveur, avec 4 cœurs |
 
-Deux points faibles à connaître : la **sauvegarde automatique** fige le jeu un court instant, et la **génération** ne suit pas plusieurs joueurs qui foncent vers du terrain neuf.
+La **sauvegarde automatique**, qui figeait le jeu un instant, est **corrigée depuis la 0.1.37**. Reste un point faible : la **génération** ne suit pas plusieurs joueurs qui foncent vers du terrain neuf.
 
 ![Temps d'un tick selon les joueurs](images/mspt-joueurs.svg)
 
@@ -40,23 +40,17 @@ Ce sont des **estimations** tirées de ces mesures, à vérifier avec de vrais j
 
 La RAM a atteint 1 Go en une minute d'exploration intense. Une exploration plus longue n'a pas été mesurée.
 
-## Le point faible : la sauvegarde automatique
+## La sauvegarde automatique, corrigée en 0.1.37
 
-![Durée du tick de sauvegarde](images/sauvegarde.svg)
+En 0.1.36, tous les chunks modifiés étaient compressés pendant un seul tick. Le jeu se figeait une fois par minute : 1,1 à 1,6 seconde sur du terrain déjà généré, jusqu'à 7 secondes avec 5 explorateurs ou plus.
+
+Depuis la **0.1.37**, le tick prend seulement une copie rapide des chunks. La compression et l'écriture sur le disque se font **à côté du jeu**. Mettez à jour pour en profiter.
 
 > [!NOTE]
 >
-> Ces chiffres datent de la version 0.1.36. La version **0.1.37** compresse les chunks en dehors du tick pour réduire ce gel. Elle n'a **pas encore été remesurée**.
+> La nouvelle durée n'a **pas encore été mesurée**. Dans le tableau plus bas, les colonnes TPS, MSPT moyen et tick de sauvegarde datent d'avant la correction.
 
-La sauvegarde prépare tous les chunks modifiés **d'un seul coup, pendant un tick**. Le jeu se fige donc un instant, une fois par minute avec le réglage par défaut :
-
-- **1,1 à 1,6 seconde** quand les joueurs restent sur du terrain déjà généré ;
-- **3,4 secondes** avec 2 explorateurs ;
-- **6 à 7 secondes** avec 5 explorateurs ou plus (environ 3 000 nouveaux chunks par minute).
-
-C'est ce qui fait descendre les TPS moyens sous 20 dans le tableau. Entre deux sauvegardes, le pire tick mesuré est de 34 ms, sous la limite de 50 ms.
-
-Augmenter `autosave-interval` espace ces arrêts, mais ne les supprime pas : chaque sauvegarde peut être plus longue, et un crash fait perdre plus de jeu.
+Entre deux sauvegardes, le pire tick mesuré est de 34 ms, sous la limite de 50 ms.
 
 ## L'exploration
 
@@ -72,7 +66,7 @@ Moyenne de deux passages ; pour les « pires » valeurs et la RAM, le plus mauva
 
 <!-- tableau -->
 
-| Scénario | TPS | MSPT moyen | p95 | p99 | Pire tick hors sauvegarde | Tick de sauvegarde | CPU (100 % = 1 cœur) | RAM max | Chunks générés/s | Zone reçue par les explorateurs | Données de jeu |
+| Scénario | TPS | MSPT moyen | p95 | p99 | Pire tick hors sauvegarde | Tick de sauvegarde (avant correction) | CPU (100 % = 1 cœur) | RAM max | Chunks générés/s | Zone reçue par les explorateurs | Données de jeu |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 20 joueurs | 19,66 | 6,1 ms | 7,2 ms | 8,9 ms | 33,5 ms | 1123 ms | 16 % | 385 Mo | – | – | 57 Ko/s |
 | 50 joueurs | 19,56 | 7,5 ms | 8,6 ms | 10,6 ms | 18,8 ms | 1414 ms | 21 % | 391 Mo | – | – | 236 Ko/s |
