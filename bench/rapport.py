@@ -1,4 +1,4 @@
-"""Résultats bruts -> tableaux de wiki/Performances.md et graphiques SVG. Usage : python bench/rapport.py"""
+"""Résultats bruts -> tableaux de docs/Performances.md et graphiques SVG. Usage : python bench/rapport.py"""
 import json, re
 from html import escape
 from pathlib import Path
@@ -39,7 +39,7 @@ def barres(fichier, titre, cles, champ, unite, n=1):
         o.append(f'<text x="250" y="{y+15}" text-anchor="end" font-size="13" fill="#666666">{escape(n_)}</text>'
                  f'<path d="M260 {y}h{l-4:.1f}a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-{l-4:.1f}z" fill="#257de0"/>'
                  f'<text x="{268+l:.1f}" y="{y+15}" font-size="13" fill="#191919">{fr(v, n)} {unite}</text>')
-    (racine / "wiki/images" / fichier).write_text("".join(o) + "</svg>\n", encoding="utf8")
+    (racine / "docs/images" / fichier).write_text("".join(o) + "</svg>\n", encoding="utf8")
 
 assert all(len(l) == 2 for l in essais.values()), "chaque scénario doit avoir deux passages"
 joueurs = [c for c in essais if not c[1] and not c[2]]
@@ -48,7 +48,7 @@ barres("cpu.svg", "CPU utilisé (100 % = un cœur entier)", list(essais), "cpu_p
 barres("chunks.svg", "Part de la zone visible reçue par les explorateurs", [c for c in essais if c[2]], "zone_recue_pourcent", "%", 0)
 barres("sauvegarde.svg", "Durée du tick de sauvegarde automatique, une fois par minute", list(essais), "tick_sauvegarde_ms", "ms", 0)
 
-page = racine / "wiki/Performances.md"
+page = racine / "docs/Performances.md"
 texte = page.read_text(encoding="utf8")
 texte = re.sub(r"(<!-- tableau -->\n).*?(\n<!-- fin -->)", lambda m: m[1] + "\n".join(lignes) + m[2], texte, flags=re.S)
 page.write_text(texte, encoding="utf8")

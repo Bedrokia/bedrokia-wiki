@@ -3,23 +3,24 @@
 Le proxy sert à relier **plusieurs** serveurs Bedrokia. Pour un seul serveur, il est inutile.
 
 > [!WARNING]
+>
 > Lisez aussi [Proxy et réseau](Proxy-et-reseau.md) : sans pare-feu, les serveurs derrière le proxy sont ouverts à l'usurpation de pseudo.
 
 ## Étapes
 
-1. **Admin → Nests → Import Egg**, puis choisissez `egg-bedrokia-proxy.json`.
+1. **Admin → Nests → Import Egg**, puis choisissez [`egg-bedrokia-proxy.json`](eggs/egg-bedrokia-proxy.json) (clic droit, « Enregistrer le lien »).
 2. Créez un serveur avec cet egg. Donnez-lui le **port public** des joueurs (TCP et UDP).
 3. Laissez la variable **GitHub token** vide : le dépôt est public.
 4. Démarrez une première fois. Le proxy crée `proxy.properties` et `servers.properties`.
 5. Remplissez `servers.properties` :
 
-```properties
-# Serveur rejoint à la connexion
-default=lobby
+   ```properties
+   # Serveur rejoint à la connexion
+   default=lobby
 
-lobby=172.18.0.1:19135
-survie=172.18.0.1:19136
-```
+   lobby=172.18.0.1:19135
+   survie=172.18.0.1:19136
+   ```
 
 6. Sur **chaque** serveur Bedrokia de la liste, mettez la variable **Xbox Live authentication** sur `off`.
 7. Bloquez les ports de ces serveurs aux joueurs.
@@ -27,6 +28,7 @@ survie=172.18.0.1:19136
 `servers.properties` est relu tout seul : pas besoin de redémarrer. En cas d'erreur dans le fichier, le proxy garde l'ancienne liste et l'écrit dans la console.
 
 > [!NOTE]
+>
 > Dans Pterodactyl, `127.0.0.1` désigne le conteneur du proxy lui-même. Utilisez l'adresse Docker de la machine (souvent `172.18.0.1`) ou une IP privée.
 
 ## Réglages (`proxy.properties`)

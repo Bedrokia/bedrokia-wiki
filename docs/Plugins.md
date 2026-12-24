@@ -3,6 +3,7 @@
 Les plugins sont écrits en C#. Le serveur compile les sources au démarrage : aucun outil à installer.
 
 > [!CAUTION]
+>
 > Un plugin s'exécute **dans** le serveur, sans bac à sable. Il a accès aux fichiers et au réseau du conteneur. N'installez que des plugins de confiance.
 
 ## Installer un plugin
@@ -59,4 +60,5 @@ D'autres exemples : [`example-plugins.zip`](https://github.com/Bedrokia/bedrokia
 Un plugin cassé n'empêche pas les autres de se charger. La console affiche `[FAILED]`, avec le fichier et la ligne pour une erreur de compilation.
 
 > [!NOTE]
+>
 > Les plugins PocketMine-MP, Bukkit ou Bedrock Dedicated Server ne fonctionnent pas. Le proxy n'a pas de plugins.

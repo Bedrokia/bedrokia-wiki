@@ -10,7 +10,7 @@
 
 ## Étapes
 
-1. Dans le panel : **Admin → Nests → Import Egg**, puis choisissez `egg-bedrokia.json`.
+1. Dans le panel : **Admin → Nests → Import Egg**, puis choisissez [`egg-bedrokia.json`](eggs/egg-bedrokia.json) (clic droit, « Enregistrer le lien »).
 2. Créez un serveur avec cet egg et une allocation.
 3. Laissez les variables par défaut pour un premier essai.
 4. Attendez la fin de l'installation, puis démarrez.
@@ -18,6 +18,7 @@
 6. Dans Minecraft : **Jouer → Serveurs → Ajouter un serveur**, avec l'adresse et le port de l'allocation.
 
 > [!TIP]
+>
 > Pour devenir opérateur, tapez `op <pseudo>` dans la console.
 
 ## Ce que fait l'egg

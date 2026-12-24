@@ -1,0 +1,7 @@
+title: Wiki Bedrokia
+description: Installer et faire tourner Bedrokia et Bedrokia Proxy, serveurs Minecraft Bedrock, sur Pterodactyl.
+url: https://bedrokia.github.io
+baseurl: /bedrokia-wiki
+defaults:
+  - scope: { path: "" }
+    values: { layout: page }

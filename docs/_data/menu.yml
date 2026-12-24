@@ -1,0 +1,18 @@
+- groupe: Bedrokia
+  pages:
+    - { nom: "Installer l'egg", url: /Installation-de-l-egg.html }
+    - { nom: Variables et ports, url: /Variables-et-ports.html }
+    - { nom: Plugins, url: /Plugins.html }
+- groupe: Bedrokia Proxy
+  pages:
+    - { nom: Installer le proxy, url: /Installation-du-proxy.html }
+    - { nom: Proxy et réseau, url: /Proxy-et-reseau.html }
+- groupe: Au quotidien
+  pages:
+    - { nom: Mises à jour et sauvegardes, url: /Mises-a-jour-et-sauvegardes.html }
+    - { nom: Performances, url: /Performances.html }
+    - { nom: Dépannage, url: /Depannage.html }
+- groupe: Aide
+  pages:
+    - { nom: Questions fréquentes, url: /FAQ.html }
+    - { nom: Limites connues, url: /Limites-connues.html }

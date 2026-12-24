@@ -14,9 +14,11 @@
 | `WEBRTC_PORTS` | `auto` | `auto`, ou une plage comme `25600-25630` | `webrtc-ports` |
 
 > [!IMPORTANT]
+>
 > Le panel réécrit ces clés à **chaque démarrage**, ainsi que `server-port` et `public-ip`. Changez-les dans l'onglet *Startup*, pas dans le fichier.
 
 > [!NOTE]
+>
 > Le `MOTD` est lu, mais la version actuelle du serveur ne l'envoie pas au jeu.
 
 ## Autres réglages utiles
@@ -35,6 +37,7 @@
 | `log-level` | `info` | `debug`, `info`, `warn`, `error` |
 
 > [!WARNING]
+>
 > - Laissez `log-level` sur `info` ou `debug`. Avec `warn` ou `error`, la ligne `Listening on port` disparaît et le panel reste bloqué sur « Starting ».
 > - Une clé inconnue ou une valeur invalide empêche le démarrage. La console donne la ligne en cause.
 
@@ -56,4 +59,5 @@ Le TCP sert à rejoindre le serveur, l'UDP transporte le jeu. **Il faut les deux
 | IP privée (machine derrière un NAT) | L'IP privée : **les joueurs extérieurs ne peuvent pas jouer** |
 
 > [!WARNING]
+>
 > L'alias de l'allocation n'est pas utilisé. Derrière un NAT, prenez une allocation en `0.0.0.0`. Seul l'IPv4 est pris en charge.

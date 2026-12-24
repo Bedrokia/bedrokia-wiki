@@ -3,6 +3,7 @@
 Mesures du **24 décembre 2026**, Bedrokia **0.1.36**, avec le vrai moteur et des joueurs **simulés**.
 
 > [!IMPORTANT]
+>
 > Des joueurs simulés ne valent pas de vrais joueurs. Ici, ils bougent et reçoivent leurs chunks, mais **sans connexion réseau** : le coût du chiffrement WebRTC n'est pas compté. Le CPU réel sera plus élevé. Gardez de la marge.
 
 ## Lire les chiffres
@@ -117,4 +118,4 @@ D'autres serveurs presque vides tournaient sur la même machine.
 
 **Non mesuré** : vrais joueurs, chiffrement réseau, PvP, redstone en masse, plugins lourds, plusieurs heures de suite.
 
-Programme de test et résultats bruts : [dossier `bench`](https://github.com/Bedrokia/bedrokia-hosting/tree/main/bench).
+Programme de test et résultats bruts : [dossier `bench`](https://github.com/Bedrokia/bedrokia-wiki/tree/main/bench).

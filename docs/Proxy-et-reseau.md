@@ -1,19 +1,13 @@
 # Proxy et réseau
 
-```mermaid
-flowchart LR
-    J[Joueurs] -->|"TCP + UDP<br>port public"| P["Bedrokia Proxy<br>Xbox Live vérifié"]
-    P -->|réseau privé| L["Lobby<br>xbox-auth=off"]
-    P -->|réseau privé| S["Survie<br>xbox-auth=off"]
-    J -.->|"BLOQUÉ"| L
-    J -.->|"BLOQUÉ"| S
-```
+![Les joueurs passent par Bedrokia Proxy, qui vérifie Xbox Live. Il rejoint Lobby et Survie par le réseau privé. L'accès direct des joueurs à ces serveurs est bloqué.](images/reseau.svg)
 
 ## Sécurité : à faire absolument
 
 Le proxy vérifie toujours le compte Xbox Live. Les serveurs derrière lui ne vérifient plus rien : ils sont en `xbox-auth=off`, car un serveur en `on` refuse le proxy.
 
 > [!CAUTION]
+>
 > Un serveur en `xbox-auth=off` accepte **n'importe quel pseudo**. Une personne qui le joint directement peut prendre le pseudo d'un opérateur. Il n'existe **aucun mot de passe** entre le proxy et les serveurs : seul le réseau les protège.
 
 | À faire | Pourquoi |
@@ -28,6 +22,7 @@ Le proxy vérifie toujours le compte Xbox Live. Les serveurs derrière lui ne v�
 Donnez aux serveurs une allocation sur l'adresse Docker (souvent `172.18.0.1`) au lieu de l'IP publique. Le port n'est alors pas publié sur internet. Cette mise en place découle du code, elle est **non testée** ici.
 
 > [!WARNING]
+>
 > Cela ne suffit pas sur une machine partagée : un autre conteneur peut encore joindre cette adresse. Ajoutez une règle de pare-feu, ou réservez une machine au réseau du client. Docker publie ses ports sans passer par les règles `ufw` habituelles : filtrez dans la chaîne `DOCKER-USER`.
 
 ### Vérifier

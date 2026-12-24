@@ -39,4 +39,5 @@ Regardez d'abord la console, puis `server.log` (Bedrokia). Le proxy écrit seule
 Tapez `tps`. Pour le détail : `timings on`, attendez un peu, puis `timings report`. Voir aussi [Performances](Performances.md).
 
 > [!WARNING]
+>
 > Avant de partager un journal, retirez les pseudos et les adresses IP.

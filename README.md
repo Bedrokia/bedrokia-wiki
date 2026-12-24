@@ -1,14 +1,14 @@
-# Bedrokia pour les hébergeurs
+# Wiki Bedrokia
 
-Tout ce qu'il faut pour proposer **Bedrokia** (serveur Minecraft Bedrock en C# / .NET 10) et **Bedrokia Proxy** sur Pterodactyl.
+**Le site : https://bedrokia.github.io/bedrokia-wiki/**
 
-| | Egg | Guide |
-|---|---|---|
-| **Bedrokia** | [`eggs/egg-bedrokia.json`](eggs/egg-bedrokia.json) | [Installation](wiki/Installation-de-l-egg.md) |
-| **Bedrokia Proxy** | [`eggs/egg-bedrokia-proxy.json`](eggs/egg-bedrokia-proxy.json) | [Installation](wiki/Installation-du-proxy.md) |
+Installer et faire tourner **Bedrokia** (serveur Minecraft Bedrock en C# / .NET 10) et **Bedrokia Proxy** sur Pterodactyl.
 
-- 📖 [Wiki complet](https://github.com/Bedrokia/bedrokia-hosting/wiki)
-- 📊 Performances mesurées : [`wiki/Performances.md`](wiki/Performances.md), résultats bruts dans [`bench/resultats/`](bench/resultats)
-- 🔒 À lire avant d'installer le proxy : [Proxy et réseau](wiki/Proxy-et-reseau.md)
+- Eggs : [`egg-bedrokia.json`](docs/eggs/egg-bedrokia.json) et [`egg-bedrokia-proxy.json`](docs/eggs/egg-bedrokia-proxy.json)
+- Mesures : [Performances](docs/Performances.md), résultats bruts dans [`bench/resultats/`](bench/resultats)
 
-Bedrokia est un projet jeune : lisez les [limites connues](wiki/Limites-connues.md).
+## Modifier le site
+
+Chaque page est un fichier `.md` dans [`docs/`](docs). Modifiez-le sur GitHub : le site se met à jour tout seul. Une nouvelle page s'ajoute au menu dans [`docs/_data/menu.yml`](docs/_data/menu.yml).
+
+Vérifier les eggs et les liens : `python verifier.py`

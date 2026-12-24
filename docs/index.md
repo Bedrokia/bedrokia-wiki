@@ -1,11 +1,11 @@
-# Bedrokia pour les hébergeurs
-
-Ce wiki explique comment proposer **Bedrokia** et **Bedrokia Proxy** sur Pterodactyl.
-
+---
+accueil: true
+title: Wiki Bedrokia
+---
 | Logiciel | Rôle | Egg |
 |---|---|---|
-| **Bedrokia** | Serveur Minecraft Bedrock écrit en C# / .NET 10 | `egg-bedrokia.json` |
-| **Bedrokia Proxy** | Relie plusieurs serveurs Bedrokia : le joueur change de serveur sans quitter le proxy | `egg-bedrokia-proxy.json` |
+| **Bedrokia** | Serveur Minecraft Bedrock écrit en C# / .NET 10 | [`egg-bedrokia.json`](eggs/egg-bedrokia.json) |
+| **Bedrokia Proxy** | Relie plusieurs serveurs Bedrokia : le joueur change de serveur sans quitter le proxy | [`egg-bedrokia-proxy.json`](eggs/egg-bedrokia-proxy.json) |
 
 ## L'essentiel
 
@@ -22,7 +22,9 @@ Ce wiki explique comment proposer **Bedrokia** et **Bedrokia Proxy** sur Pteroda
 3. Pour un réseau : [installer le proxy](Installation-du-proxy.md), puis lire [Proxy et réseau](Proxy-et-reseau.md)
 
 > [!WARNING]
+>
 > Un serveur placé derrière le proxy tourne en `xbox-auth=off`. Il ne doit **jamais** être joignable par les joueurs. Voir [Proxy et réseau](Proxy-et-reseau.md).
 
 > [!NOTE]
+>
 > Bedrokia est un projet jeune. Lisez les [limites connues](Limites-connues.md) avant de le vendre, et les [performances](Performances.md) pour les mesures.
