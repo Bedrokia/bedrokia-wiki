@@ -3,7 +3,7 @@
     - { nom: "Installer l'egg", url: /Installation-de-l-egg.html }
     - { nom: Variables et ports, url: /Variables-et-ports.html }
     - { nom: Écrire un plugin, url: /Plugins.html }
-    - { nom: Catalogue, url: /Catalogue.html }
+    - { nom: Télécharger des plugins, url: /Catalogue.html }
 - groupe: Bedrokia Proxy
   pages:
     - { nom: Installer le proxy, url: /Installation-du-proxy.html }

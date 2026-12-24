@@ -1,0 +1,11 @@
+# Plugins de l'équipe : sources dans plugins/, archives refaites par outils/zips.py
+- nom: MultiWorld
+  type: Plugin
+  version: 1.0.0
+  auteur: Bedrokia Team
+  description: "Gère plusieurs mondes avec /mw : créer, charger, copier, renommer, téléporter."
+- nom: WorldGuard
+  type: Plugin
+  version: 1.0.0
+  auteur: Bedrokia Team
+  description: "Protège des régions avec /rg : propriétaires, membres et drapeaux. Sans lien avec le WorldGuard d'EngineHub."

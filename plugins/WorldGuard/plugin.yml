@@ -1,0 +1,14 @@
+name: WorldGuard
+version: 1.0.0
+main: WorldGuard.WorldGuardPlugin
+api: 1.0.0
+author: Bedrokia Team
+description: "Régions protégées : /rg."
+# Chaque sous-commande demande en plus sa permission : worldguard.define, worldguard.flag...
+# worldguard.<sous-commande>.own ne la donne que sur les régions dont le joueur est propriétaire.
+commands:
+  rg:
+    description: Gère les régions protégées.
+    usage: "[help|wand|pos1|pos2|expand|define|claim|redefine|remove|list|info|flag|addmember|removemember|addowner|removeowner|setpriority|setparent|tp|select|reload] [args...]"
+    permission: worldguard.command
+    aliases: [region, worldguard]

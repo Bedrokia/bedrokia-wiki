@@ -105,3 +105,8 @@ blockquote > :last-child { margin-bottom: 0; }
   .sommaire p { margin: 0 0 .5rem; font-weight: 600; }
   .sommaire a { display: block; padding: .25rem 0; color: var(--doux); line-height: 1.4; text-decoration: none; } .sommaire a:hover { color: var(--encre); }
 }
+
+.catalogue li { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; } .catalogue li[hidden] { display: none; }
+.catalogue li > div { flex: 1 1 18rem; } .catalogue small { color: var(--doux); font-weight: 400; }
+.recherche { display: block; margin-top: 2rem; }
+.recherche input { display: block; width: 100%; margin-top: .4rem; padding: .7rem 1rem; border: 1px solid #4a4263; border-radius: 8px; background: var(--leve); color: inherit; font: inherit; }

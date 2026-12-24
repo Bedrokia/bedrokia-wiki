@@ -1,0 +1,13 @@
+name: MultiWorld
+version: 1.0.0
+main: MultiWorld.MultiWorldPlugin
+api: 1.0.0
+author: Bedrokia Team
+description: "Gestion de plusieurs mondes : /multiworld (/mw)."
+# Chaque sous-commande demande en plus sa permission : multiworld.create, multiworld.delete, multiworld.tp...
+commands:
+  multiworld:
+    description: Gère les mondes du serveur.
+    usage: "[help|create|load|unload|delete|list|info|tp|teleport|rename|duplicate|setspawn|setdefault|setlobby] [args...]"
+    permission: multiworld.command
+    aliases: [mw]

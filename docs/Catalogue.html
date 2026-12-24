@@ -1,30 +1,44 @@
 ---
-title: Catalogue
+title: Plugins
 description: Plugins, packs et cartes partagés par la communauté Bedrokia.
 ---
-<h1>Catalogue</h1>
-<p>Plugins, packs et cartes partagés par la communauté Bedrokia.</p>
+<h1>Plugins</h1>
+<p>Plugins, packs et cartes à télécharger, faits par l'équipe et la communauté. La liste se met à jour à chaque dépôt validé.</p>
 <p class="actions"><a class="bouton" href="https://github.com/Bedrokia/bedrokia-wiki/issues/new?template=depot.yml">Déposer une création</a></p>
 <blockquote>
 <p class="avis danger">Danger</p>
 <p>Un plugin a accès à tout le serveur. Un dépôt est relu avant d'apparaître ici, mais ce n'est pas une garantie : lisez le code avant de l'installer.</p>
 </blockquote>
-{% assign types = "Plugin,Pack de ressources,Carte,Autre" | split: "," %}
-{%- for type in types %}{% assign liste = site.data.catalogue | where: "type", type %}{% if liste.size > 0 %}
-<h2 id="type-{{ forloop.index }}">{{ type }}</h2>
+<label class="recherche">Rechercher <input type="search" id="recherche" autocomplete="off"></label>
+<h2 id="equipe">Par l'équipe Bedrokia</h2>
 <ul class="catalogue">
-{%- for c in liste %}
+{%- for c in site.data.officiels %}
 <li>
-<h3><a href="{{ c.lien | escape }}" rel="nofollow ugc">{{ c.nom | escape }}</a></h3>
+<div><h3>{{ c.nom }} <small>{{ c.version }}</small></h3>
+<p>{{ c.description }}</p>
+<p class="infos">Par {{ c.auteur }}. <a href="https://github.com/Bedrokia/bedrokia-wiki/tree/main/plugins/{{ c.nom }}">Voir le code</a></p></div>
+<a class="bouton" href="{{ '/telecharger/' | append: c.nom | append: '.zip' | relative_url }}" download aria-label="Télécharger {{ c.nom }}">Télécharger</a>
+</li>
+{%- endfor %}
+</ul>
+{% assign types = "Plugin,Pack de ressources,Carte,Autre" | split: "," %}
+{%- assign titres = "Plugins de la communauté,Packs de ressources,Cartes,Autres créations" | split: "," %}
+{%- for type in types %}{% assign liste = site.data.catalogue | where: "type", type %}{% if liste.size > 0 %}
+<h2 id="type-{{ forloop.index }}">{{ titres[forloop.index0] }}</h2>
+<ul class="catalogue">
+{%- for c in liste %}{% assign fin = c.lien | slice: -4, 4 %}
+<li>
+<div><h3>{{ c.nom | escape }}</h3>
 <p>{{ c.description | escape }}</p>
-<p class="infos">Par <a href="https://github.com/{{ c.auteur | escape }}" rel="nofollow ugc">{{ c.auteur | escape }}</a>, déposé le {{ c.date | escape }}. <a href="https://github.com/Bedrokia/bedrokia-wiki/issues/{{ c.id | escape }}">Avis et problèmes</a></p>
+<p class="infos">Par <a href="https://github.com/{{ c.auteur | escape }}" rel="nofollow ugc">{{ c.auteur | escape }}</a>, déposé le {{ c.date | escape }}. <a href="https://github.com/Bedrokia/bedrokia-wiki/issues/{{ c.id | escape }}">Avis et problèmes</a></p></div>
+<a class="bouton{% unless fin == '.zip' %} creux{% endunless %}" href="{{ c.lien | escape }}" rel="nofollow ugc" aria-label="{% if fin == '.zip' %}Télécharger{% else %}Ouvrir sur GitHub{% endif %} : {{ c.nom | escape }}">{% if fin == '.zip' %}Télécharger{% else %}Ouvrir sur GitHub{% endif %}</a>
 </li>
 {%- endfor %}
 </ul>
 {%- endif %}{% endfor %}
-{%- if site.data.catalogue.size == 0 %}
-<p>Rien pour l'instant. Soyez la première personne à déposer une création.</p>
-{%- endif %}
+<p id="aucun" hidden>Aucun résultat. Essayez un autre mot.</p>
+<h2 id="installer">Installer un plugin</h2>
+<p>Décompressez l'archive dans le dossier <code>plugins/</code> du serveur, puis redémarrez. <a href="Plugins.html">Voir le guide</a>.</p>
 <h2 id="deposer">Déposer une création</h2>
 <ol>
 <li>Ouvrez le <a href="https://github.com/Bedrokia/bedrokia-wiki/issues/new?template=depot.yml">formulaire de dépôt</a>. Un compte GitHub gratuit est nécessaire.</li>
@@ -32,3 +46,12 @@ description: Plugins, packs et cartes partagés par la communauté Bedrokia.
 <li>Un responsable la vérifie. Si tout va bien, elle apparaît ici quelques minutes plus tard.</li>
 </ol>
 <p>Votre nom d'utilisateur GitHub et votre demande sont publics.</p>
+<script>
+const lignes = document.querySelectorAll('.catalogue li'), simple = t => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+document.getElementById('recherche').addEventListener('input', e => {
+  const mot = simple(e.target.value.trim());
+  for (const l of lignes) l.hidden = !simple(l.textContent).includes(mot);
+  for (const u of document.querySelectorAll('.catalogue')) u.hidden = u.previousElementSibling.hidden = !u.querySelector('li:not([hidden])');
+  document.getElementById('aucun').hidden = !!document.querySelector('.catalogue li:not([hidden])');
+});
+</script>
