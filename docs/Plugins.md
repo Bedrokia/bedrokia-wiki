@@ -1,6 +1,6 @@
-# Plugins
+# Écrire un plugin
 
-Les plugins sont écrits en C#. Le serveur compile les sources au démarrage : aucun outil à installer.
+Les plugins sont écrits en C#. Le serveur compile les sources au démarrage : aucun outil à installer. Pour un plugin déjà prêt, voyez la [page des plugins](Catalogue.html).
 
 > [!CAUTION]
 >

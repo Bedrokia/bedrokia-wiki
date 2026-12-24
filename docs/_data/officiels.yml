@@ -1,16 +1,25 @@
-# Plugins de l'équipe : sources dans plugins/, archives refaites par outils/zips.py
+# Plugins de l'équipe : sources dans plugins/, archives refaites par outils/zips.py, icône dans assets/icones/
 - nom: FakePlayer
-  type: Plugin
   version: 1.0.0
   auteur: AntaTeam
-  description: "Ajoute de faux joueurs contrôlés avec /fp. Deux arrivent dès l'installation : retirez-les dans config.yml. Inspiré du FakePlayer de Muqsit."
+  description: "Ajoute de faux joueurs que vous contrôlez."
+  detail: "Deux arrivent dès l'installation : retirez-les dans config.yml. Inspiré du FakePlayer de Muqsit."
+  commandes:
+    - { code: "/fp spawn Steve", texte: "ajouter un faux joueur" }
+    - { code: "/fp tpall", texte: "les faire venir à vous" }
 - nom: MultiWorld
-  type: Plugin
   version: 1.0.0
   auteur: Bedrokia Team
-  description: "Gère plusieurs mondes avec /mw : créer, charger, copier, renommer, téléporter."
+  description: "Gère plusieurs mondes sur le même serveur."
+  detail: "Créer, charger, copier, renommer et choisir le monde d'arrivée."
+  commandes:
+    - { code: "/mw create survie", texte: "créer un monde" }
+    - { code: "/mw tp survie", texte: "y aller" }
 - nom: WorldGuard
-  type: Plugin
   version: 1.0.0
   auteur: Bedrokia Team
-  description: "Protège des régions avec /rg : propriétaires, membres et drapeaux. Sans lien avec le WorldGuard d'EngineHub."
+  description: "Protège des régions contre la casse et le vol."
+  detail: "Propriétaires, membres et drapeaux par région. Sans lien avec le WorldGuard d'EngineHub."
+  commandes:
+    - { code: "/rg wand", texte: "sélectionner une zone" }
+    - { code: "/rg claim maison", texte: "la protéger" }

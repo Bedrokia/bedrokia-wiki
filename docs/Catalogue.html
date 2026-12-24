@@ -1,23 +1,33 @@
 ---
+layout: base
 title: Plugins
-description: Plugins, packs et cartes partagés par la communauté Bedrokia.
+description: Plugins, packs et cartes à télécharger pour votre serveur Bedrokia.
 ---
+<main id="contenu" class="large boutique">
+<div class="vitrine">
+<div>
 <h1>Plugins</h1>
-<p>Plugins, packs et cartes à télécharger, faits par l'équipe et la communauté. La liste se met à jour à chaque dépôt validé.</p>
-<p class="actions"><a class="bouton" href="https://github.com/Bedrokia/bedrokia-wiki/issues/new?template=depot.yml">Déposer une création</a></p>
-<blockquote>
-<p class="avis danger">Danger</p>
-<p>Un plugin a accès à tout le serveur. Un dépôt est relu avant d'apparaître ici, mais ce n'est pas une garantie : lisez le code avant de l'installer.</p>
-</blockquote>
+<p>Téléchargez une archive, décompressez-la dans <code>plugins/</code> et redémarrez votre serveur.</p>
+</div>
+<a class="bouton creux" href="https://github.com/Bedrokia/bedrokia-wiki/issues/new?template=depot.yml">Déposer une création</a>
 <label class="recherche">Rechercher <input type="search" id="recherche" autocomplete="off"></label>
+</div>
+<p class="prudence"><strong class="danger">Attention</strong> Un plugin a accès à tout le serveur. Lisez son code avant de l'installer.</p>
+
 <h2 id="equipe">Nos plugins</h2>
-<ul class="catalogue">
+<ul class="catalogue tuiles">
 {%- for c in site.data.officiels %}
 <li>
-<div><h3>{{ c.nom }} <small>{{ c.version }}</small></h3>
-<p>{{ c.description }}</p>
-<p class="infos">Par {{ c.auteur }}. <a href="https://github.com/Bedrokia/bedrokia-wiki/tree/main/plugins/{{ c.nom }}">Voir le code</a></p></div>
-<a class="bouton" href="{{ '/telecharger/' | append: c.nom | append: '.zip' | relative_url }}" download aria-label="Télécharger {{ c.nom }}">Télécharger</a>
+<img src="{{ '/assets/icones/' | append: c.nom | append: '.svg' | relative_url }}" alt="" width="72" height="72">
+<h3>{{ c.nom }}</h3>
+<p class="infos">Par {{ c.auteur }}, version {{ c.version }}</p>
+<p>{{ c.description }} {{ c.detail }}</p>
+<dl>
+{%- for k in c.commandes %}
+<div><dt><code>{{ k.code }}</code></dt><dd>{{ k.texte }}</dd></div>
+{%- endfor %}
+</dl>
+<p class="actions"><a class="bouton" href="{{ '/telecharger/' | append: c.nom | append: '.zip' | relative_url }}" download aria-label="Télécharger {{ c.nom }}">Télécharger</a><a href="https://github.com/Bedrokia/bedrokia-wiki/tree/main/plugins/{{ c.nom }}" aria-label="Voir le code de {{ c.nom }}">Voir le code</a></p>
 </li>
 {%- endfor %}
 </ul>
@@ -25,27 +35,33 @@ description: Plugins, packs et cartes partagés par la communauté Bedrokia.
 {%- assign titres = "Plugins de la communauté,Packs de ressources,Cartes,Autres créations" | split: "," %}
 {%- for type in types %}{% assign liste = site.data.catalogue | where: "type", type %}{% if liste.size > 0 %}
 <h2 id="type-{{ forloop.index }}">{{ titres[forloop.index0] }}</h2>
-<ul class="catalogue">
+<ul class="catalogue rangs">
 {%- for c in liste %}{% assign fin = c.lien | slice: -4, 4 %}
 <li>
+<img src="{{ '/assets/icones/autre.svg' | relative_url }}" alt="" width="48" height="48">
 <div><h3>{{ c.nom | escape }}</h3>
 <p>{{ c.description | escape }}</p>
 <p class="infos">Par <a href="https://github.com/{{ c.auteur | escape }}" rel="nofollow ugc">{{ c.auteur | escape }}</a>, déposé le {{ c.date | escape }}. <a href="https://github.com/Bedrokia/bedrokia-wiki/issues/{{ c.id | escape }}">Avis et problèmes</a></p></div>
-<a class="bouton{% unless fin == '.zip' %} creux{% endunless %}" href="{{ c.lien | escape }}" rel="nofollow ugc" aria-label="{% if fin == '.zip' %}Télécharger{% else %}Ouvrir sur GitHub{% endif %} : {{ c.nom | escape }}">{% if fin == '.zip' %}Télécharger{% else %}Ouvrir sur GitHub{% endif %}</a>
+<a class="bouton creux" href="{{ c.lien | escape }}" rel="nofollow ugc" aria-label="{% if fin == '.zip' %}Télécharger{% else %}Ouvrir sur GitHub{% endif %} : {{ c.nom | escape }}">{% if fin == '.zip' %}Télécharger{% else %}Ouvrir sur GitHub{% endif %}</a>
 </li>
 {%- endfor %}
 </ul>
 {%- endif %}{% endfor %}
-<p id="aucun" hidden>Aucun résultat. Essayez un autre mot.</p>
-<h2 id="installer">Installer un plugin</h2>
-<p>Décompressez l'archive dans le dossier <code>plugins/</code> du serveur, puis redémarrez. <a href="Plugins.html">Voir le guide</a>.</p>
-<h2 id="deposer">Déposer une création</h2>
+<p id="aucun" role="status" hidden>Aucun résultat. Essayez un autre mot.</p>
+
+<section class="partager" id="deposer">
+<div>
+<h2>Partagez votre création</h2>
+<p>Plugin, pack ou carte : déposez-le ici pour que tout le monde puisse l'installer.</p>
+<p class="actions"><a class="bouton" href="https://github.com/Bedrokia/bedrokia-wiki/issues/new?template=depot.yml">Déposer une création</a><a href="Plugins.html">Écrire un plugin</a></p>
+</div>
 <ol>
-<li>Ouvrez le <a href="https://github.com/Bedrokia/bedrokia-wiki/issues/new?template=depot.yml">formulaire de dépôt</a>. Un compte GitHub gratuit est nécessaire.</li>
-<li>Décrivez votre création, puis donnez son lien GitHub ou glissez un fichier <code>.zip</code>.</li>
-<li>Un responsable la vérifie. Si tout va bien, elle apparaît ici quelques minutes plus tard.</li>
+<li>Remplissez le formulaire avec un compte GitHub gratuit.</li>
+<li>Donnez un lien GitHub ou glissez un fichier <code>.zip</code>.</li>
+<li>Un responsable vérifie, puis votre création apparaît sur cette page. Votre demande et votre nom GitHub sont publics.</li>
 </ol>
-<p>Votre nom d'utilisateur GitHub et votre demande sont publics.</p>
+</section>
+</main>
 <script>
 const lignes = document.querySelectorAll('.catalogue li'), simple = t => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 document.getElementById('recherche').addEventListener('input', e => {

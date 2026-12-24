@@ -18,7 +18,7 @@
 <a class="marque" href="{{ '/' | relative_url }}"><img src="{{ '/assets/bloc.svg' | relative_url }}" alt="" width="28" height="28">Bedrokia</a>
 <nav class="liens" aria-label="Site">
 <a href="{{ '/Installation-de-l-egg.html' | relative_url }}">Documentation</a>
-<a href="{{ '/Catalogue.html' | relative_url }}">Plugins</a>
+<a href="{{ '/Catalogue.html' | relative_url }}"{% if page.url == '/Catalogue.html' %} aria-current="page"{% endif %}>Plugins</a>
 <a href="{{ '/Performances.html' | relative_url }}">Performances</a>
 <a href="{{ '/FAQ.html' | relative_url }}">FAQ</a>
 </nav>
@@ -27,7 +27,7 @@
 <a href="https://github.com/Bedrokia/bedrokia">GitHub</a>
 </nav>
 <a class="bouton petit" href="{{ '/Installation-de-l-egg.html' | relative_url }}">Installer</a>
-<details class="tiroir"><summary>Menu</summary><nav class="menu" aria-label="Pages">{% include menu.html %}</nav></details>
+<details class="tiroir"><summary>Menu</summary><nav class="menu" aria-label="Pages"><p>Télécharger</p><ul><li><a href="{{ '/Catalogue.html' | relative_url }}"{% if page.url == '/Catalogue.html' %} aria-current="page"{% endif %}>Plugins</a></li></ul>{% include menu.html %}</nav></details>
 </header>
 {{ content }}
 <footer class="pied">
