@@ -3,7 +3,7 @@
   version: 1.0.0
   auteur: AntaTeam
   description: "Ajoute de faux joueurs que vous contrôlez."
-  detail: "Deux arrivent dès l'installation : retirez-les dans config.yml. Inspiré du FakePlayer de Muqsit."
+  detail: "Deux arrivent dès l'installation, à retirer dans config.yml. Inspiré du FakePlayer de Muqsit."
   commandes:
     - { code: "/fp spawn Steve", texte: "ajouter un faux joueur" }
     - { code: "/fp tpall", texte: "les faire venir à vous" }
