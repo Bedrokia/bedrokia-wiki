@@ -1,4 +1,9 @@
 # Plugins de l'équipe : sources dans plugins/, archives refaites par outils/zips.py
+- nom: FakePlayer
+  type: Plugin
+  version: 1.0.0
+  auteur: AntaTeam
+  description: "Ajoute de faux joueurs contrôlés avec /fp. Deux arrivent dès l'installation : retirez-les dans config.yml. Inspiré du FakePlayer de Muqsit."
 - nom: MultiWorld
   type: Plugin
   version: 1.0.0

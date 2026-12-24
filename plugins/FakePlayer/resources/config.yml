@@ -1,0 +1,22 @@
+# Les commandes /fp spawn, remove et behaviour réécrivent ce fichier (les commentaires sont alors perdus).
+
+# Attente avant l'arrivée des faux joueurs, en ticks (20 = 1 seconde). -1 : ils ne viennent que par /fp spawn.
+join-delay: 20
+
+# false : tuer un faux joueur ne rapporte rien au tueur.
+kill-rewards: false
+
+# Réglages du comportement "pvp".
+pvp:
+  reach: 4.0       # portée des coups, en blocs
+  idle-ticks: 500  # sans combat aussi longtemps, retour près du spawn (0 : jamais)
+
+# Un bloc par faux joueur ; le nom (3 à 16 lettres, chiffres ou _) ne doit être celui d'aucun vrai joueur.
+#   uuid, xuid : facultatifs. Sans uuid, il est calculé à partir du nom ; il désigne sa sauvegarde (place, inventaire).
+#   behaviours : auto_equip_armor (met l'armure ramassée), pvp (attaque tout ce qui vit autour de lui, joueurs en survie compris).
+# Skin : plugin_data/FakePlayer/skins/<nom>.png (64x64 ou 128x128), sinon un skin simple est dessiné.
+players:
+  FauxJoueur1:
+    behaviours: [auto_equip_armor]
+  FauxJoueur2:
+    behaviours: [auto_equip_armor]

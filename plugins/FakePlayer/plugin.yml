@@ -1,0 +1,14 @@
+name: FakePlayer
+version: 1.0.0
+main: FakePlayer.FakePlayerPlugin
+api: 1.0.0
+# Chargés avant : leurs règles de combat passent d'abord (voir kill-rewards dans config.yml).
+softdepend: [WorldGuard, MultiWorld]
+author: AntaTeam
+description: Faux joueurs, avec les fonctions du plugin PocketMine FakePlayer de Muqsit.
+commands:
+  fakeplayer:
+    description: Contrôle les faux joueurs.
+    usage: "[args...]"
+    permission: fakeplayer.command.fakeplayer
+    aliases: [fp]
