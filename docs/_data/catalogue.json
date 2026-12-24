@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": 1,
+    "nom": "Exemples de plugins",
+    "type": "Plugin",
+    "description": "Les plugins d'exemple officiels de Bedrokia, avec leurs sources C#, pour apprendre à en écrire.",
+    "lien": "https://github.com/Bedrokia/bedrokia/tree/main/examples/plugins",
+    "auteur": "Nexiumpvp2",
+    "date": "24/12/2026"
+  }
+]
