@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Ce nom donne accès aux méthodes internes du moteur, comme ses propres tests -->
+    <AssemblyName>Bedrokia.Tests</AssemblyName>
+    <TieredPGO>true</TieredPGO>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <MoteurSrc Condition="'$(MoteurSrc)' == ''">../engine/src</MoteurSrc>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MoteurSrc)/Bedrokia.Server/Bedrokia.Server.csproj" />
+  </ItemGroup>
+</Project>
