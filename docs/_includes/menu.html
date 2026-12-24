@@ -1,0 +1,8 @@
+{%- for g in site.data.menu %}
+<p>{{ g.groupe }}</p>
+<ul>
+{%- for p in g.pages %}
+<li><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.nom }}</a></li>
+{%- endfor %}
+</ul>
+{%- endfor %}

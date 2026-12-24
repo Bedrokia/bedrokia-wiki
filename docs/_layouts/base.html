@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url == '/' %}Bedrokia, serveur Minecraft Bedrock en C#{% else %}{{ page.title }} – {{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<meta property="og:title" content="{{ page.title | default: site.title }}">
+<meta property="og:description" content="{{ page.description | default: site.description }}">
+<meta name="theme-color" content="#0d0b14">
+<link rel="icon" href="{{ '/assets/bloc.svg' | relative_url }}">
+<link rel="preload" href="{{ '/assets/police.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+<a class="marque" href="{{ '/' | relative_url }}"><img src="{{ '/assets/bloc.svg' | relative_url }}" alt="" width="28" height="28">Bedrokia</a>
+<nav class="liens" aria-label="Site">
+<a href="{{ '/Installation-de-l-egg.html' | relative_url }}">Documentation</a>
+<a href="{{ '/Catalogue.html' | relative_url }}">Catalogue</a>
+<a href="{{ '/Performances.html' | relative_url }}">Performances</a>
+<a href="{{ '/FAQ.html' | relative_url }}">FAQ</a>
+</nav>
+<nav class="liens fin" aria-label="Communauté">
+<a href="https://discord.gg/C2VTugEMMa">Discord</a>
+<a href="https://github.com/Bedrokia/bedrokia">GitHub</a>
+</nav>
+<a class="bouton petit" href="{{ '/Installation-de-l-egg.html' | relative_url }}">Installer</a>
+<details class="tiroir"><summary>Menu</summary><nav class="menu" aria-label="Pages">{% include menu.html %}</nav></details>
+</header>
+{{ content }}
+<footer class="pied">
+<p>Bedrokia est libre, sous licence Apache 2.0. Projet non affilié à Mojang ni à Microsoft.</p>
+<p><a href="https://github.com/Bedrokia/bedrokia">Code de Bedrokia</a><a href="https://github.com/Bedrokia/bedrokia-proxy">Code du proxy</a><a href="https://github.com/Bedrokia/bedrokia-wiki">Code du site</a><a href="https://discord.gg/C2VTugEMMa">Discord</a></p>
+</footer>
+</body>
+</html>

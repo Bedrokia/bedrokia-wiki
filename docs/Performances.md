@@ -44,6 +44,10 @@ La RAM a atteint 1 Go en une minute d'exploration intense. Une exploration plus 
 
 ![Durée du tick de sauvegarde](images/sauvegarde.svg)
 
+> [!NOTE]
+>
+> Ces chiffres datent de la version 0.1.36. La version **0.1.37** compresse les chunks en dehors du tick pour réduire ce gel. Elle n'a **pas encore été remesurée**.
+
 La sauvegarde prépare tous les chunks modifiés **d'un seul coup, pendant un tick**. Le jeu se fige donc un instant, une fois par minute avec le réglage par défaut :
 
 - **1,1 à 1,6 seconde** quand les joueurs restent sur du terrain déjà généré ;
@@ -67,6 +71,7 @@ La génération utilise la moitié des cœurs visibles : plus de cœurs devrait 
 Moyenne de deux passages ; pour les « pires » valeurs et la RAM, le plus mauvais des deux.
 
 <!-- tableau -->
+
 | Scénario | TPS | MSPT moyen | p95 | p99 | Pire tick hors sauvegarde | Tick de sauvegarde | CPU (100 % = 1 cœur) | RAM max | Chunks générés/s | Zone reçue par les explorateurs | Données de jeu |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 20 joueurs | 19,66 | 6,1 ms | 7,2 ms | 8,9 ms | 33,5 ms | 1123 ms | 16 % | 385 Mo | – | – | 57 Ko/s |
@@ -80,6 +85,7 @@ Moyenne de deux passages ; pour les « pires » valeurs et la RAM, le plus mauva
 | 20 explorateurs | 17,98 | 7,4 ms | 3,7 ms | 5,7 ms | 9,1 ms | 7149 ms | 202 % | 1029 Mo | 44,5 | 2 % | 24 Ko/s |
 | 50 joueurs + 100 mobs + 5 explorateurs | 17,95 | 15,6 ms | 13,9 ms | 17,9 ms | 26,5 ms | 7228 ms | 218 % | 1012 Mo | 50,5 | 39 % | 488 Ko/s |
 | 100 joueurs + 200 mobs + 10 explorateurs | 17,94 | 18,0 ms | 17,4 ms | 20,8 ms | 34,2 ms | 7065 ms | 224 % | 1020 Mo | 46,5 | 3 % | 1057 Ko/s |
+
 <!-- fin -->
 
 - **Joueurs** : marchent dans une zone de 28 × 28 chunks déjà générée et enregistrée, distance de vue 8.

@@ -1,0 +1,34 @@
+---
+title: Catalogue
+description: Plugins, packs et cartes partagés par la communauté Bedrokia.
+---
+<h1>Catalogue</h1>
+<p>Plugins, packs et cartes partagés par la communauté Bedrokia.</p>
+<p class="actions"><a class="bouton" href="https://github.com/Bedrokia/bedrokia-wiki/issues/new?template=depot.yml">Déposer une création</a></p>
+<blockquote>
+<p class="avis danger">Danger</p>
+<p>Un plugin a accès à tout le serveur. Un dépôt est relu avant d'apparaître ici, mais ce n'est pas une garantie : lisez le code avant de l'installer.</p>
+</blockquote>
+{% assign types = "Plugin,Pack de ressources,Carte,Autre" | split: "," %}
+{%- for type in types %}{% assign liste = site.data.catalogue | where: "type", type %}{% if liste.size > 0 %}
+<h2 id="type-{{ forloop.index }}">{{ type }}</h2>
+<ul class="catalogue">
+{%- for c in liste %}
+<li>
+<h3><a href="{{ c.lien | escape }}" rel="nofollow ugc">{{ c.nom | escape }}</a></h3>
+<p>{{ c.description | escape }}</p>
+<p class="infos">Par <a href="https://github.com/{{ c.auteur | escape }}" rel="nofollow ugc">{{ c.auteur | escape }}</a>, déposé le {{ c.date | escape }}. <a href="https://github.com/Bedrokia/bedrokia-wiki/issues/{{ c.id | escape }}">Avis et problèmes</a></p>
+</li>
+{%- endfor %}
+</ul>
+{%- endif %}{% endfor %}
+{%- if site.data.catalogue.size == 0 %}
+<p>Rien pour l'instant. Soyez la première personne à déposer une création.</p>
+{%- endif %}
+<h2 id="deposer">Déposer une création</h2>
+<ol>
+<li>Ouvrez le <a href="https://github.com/Bedrokia/bedrokia-wiki/issues/new?template=depot.yml">formulaire de dépôt</a>. Un compte GitHub gratuit est nécessaire.</li>
+<li>Décrivez votre création, puis donnez son lien GitHub ou glissez un fichier <code>.zip</code>.</li>
+<li>Un responsable la vérifie. Si tout va bien, elle apparaît ici quelques minutes plus tard.</li>
+</ol>
+<p>Votre nom d'utilisateur GitHub et votre demande sont publics.</p>

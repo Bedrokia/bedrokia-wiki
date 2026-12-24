@@ -1,0 +1,42 @@
+name: Déposer une création
+description: Partager un plugin, un pack ou une carte dans le catalogue.
+title: "[Dépôt] "
+body:
+  - type: markdown
+    attributes:
+      value: Votre demande est publique. Un responsable la vérifie avant de l'ajouter au catalogue.
+  - type: input
+    id: nom
+    attributes:
+      label: Nom
+      description: 40 caractères maximum.
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [Plugin, Pack de ressources, Carte, Autre]
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Description
+      description: Une phrase, 200 caractères maximum.
+    validations:
+      required: true
+  - type: textarea
+    id: lien
+    attributes:
+      label: Lien ou fichier
+      description: L'adresse GitHub de votre création, ou un fichier .zip glissé dans ce cadre. Pour un plugin, donnez les sources.
+    validations:
+      required: true
+  - type: checkboxes
+    id: accord
+    attributes:
+      label: Accord
+      options:
+        - label: C'est ma création, ou j'ai le droit de la partager.
+          required: true

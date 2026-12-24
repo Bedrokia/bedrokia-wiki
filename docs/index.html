@@ -1,0 +1,79 @@
+---
+layout: base
+title: Bedrokia
+description: Bedrokia, un serveur Minecraft Bedrock libre écrit en C#, avec plugins et proxy. Guides d'installation, eggs Pterodactyl et mesures.
+---
+<main id="contenu">
+<section class="ouverture">
+<h1>Un serveur Minecraft Bedrock écrit en C#</h1>
+<p>Bedrokia est libre et s'étend avec des plugins C# compilés au démarrage. Son proxy relie plusieurs serveurs entre eux.</p>
+<p class="actions"><a class="bouton" href="Installation-de-l-egg.html">Installer Bedrokia</a><a class="bouton creux" href="Catalogue.html">Voir les plugins</a></p>
+<img src="assets/terrain.svg" alt="">
+</section>
+
+<dl class="faits large">
+<div><dt>Version du jeu</dt><dd>1.26.70 et 1.26.71</dd></div>
+<div><dt>Port à ouvrir</dt><dd>Un seul, TCP et UDP</dd></div>
+<div><dt>À installer en plus</dt><dd>Rien, .NET est inclus</dd></div>
+<div><dt>Licence</dt><dd>Apache 2.0</dd></div>
+</dl>
+
+<section class="large deux">
+<div>
+<h2>Bedrokia</h2>
+<p>Le serveur de jeu : monde, Nether, mobs, redstone, permissions et plugins. Un seul fichier à lancer sur Linux x64 ou Windows x64.</p>
+<p class="actions"><a class="bouton" href="eggs/egg-bedrokia.json" download>Télécharger l'egg</a><a href="Installation-de-l-egg.html">Guide d'installation</a></p>
+</div>
+<div>
+<h2>Bedrokia Proxy</h2>
+<p>La porte d'entrée d'un réseau : il vérifie les comptes Xbox Live, puis envoie chaque joueur sur le bon serveur.</p>
+<p class="actions"><a class="bouton" href="eggs/egg-bedrokia-proxy.json" download>Télécharger l'egg</a><a href="Installation-du-proxy.html">Guide d'installation</a></p>
+</div>
+</section>
+
+<section class="large partage">
+<div>
+<h2>Des plugins en C#, sans outil à installer</h2>
+<p>Déposez les sources dans <code>plugins/</code> et redémarrez. Le serveur les compile, et indique le fichier et la ligne en cas d'erreur.</p>
+<p>Vous avez fait un plugin, un pack ou une carte ? Partagez-le dans le catalogue.</p>
+<p class="actions"><a class="bouton" href="https://github.com/Bedrokia/bedrokia-wiki/issues/new?template=depot.yml">Déposer un plugin</a><a href="Plugins.html">Écrire un plugin</a></p>
+</div>
+<figure>
+<figcaption>plugins/Hello/src/Main.cs</figcaption>
+{% highlight csharp %}
+namespace Hello;
+
+public sealed class Main : Plugin
+{
+    public override bool OnCommand(
+        CommandSender sender, string command, string[] args)
+    {
+        sender.Reply("§aBonjour !");
+        return true;
+    }
+}
+{% endhighlight %}
+</figure>
+</section>
+
+<section class="large partage">
+<div>
+<h2>Des performances mesurées</h2>
+<p>Un tick doit rester sous 50 ms pour que le jeu soit fluide. Avec 200 joueurs simulés, Bedrokia en utilise 11,8 en moyenne.</p>
+<p>Mesuré sur 4 cœurs, sans le coût du chiffrement réseau. De vrais joueurs demanderont plus.</p>
+<p class="actions"><a href="Performances.html">Tous les résultats et leurs limites</a></p>
+</div>
+<table class="barres">
+<caption>Temps moyen d'un tick, sur 50 ms disponibles</caption>
+<tr><th scope="row">20 joueurs</th><td><span style="width:12.2%"></span></td><td>6,1 ms</td></tr>
+<tr><th scope="row">50 joueurs</th><td><span style="width:15%"></span></td><td>7,5 ms</td></tr>
+<tr><th scope="row">100 joueurs</th><td><span style="width:19%"></span></td><td>9,5 ms</td></tr>
+<tr><th scope="row">200 joueurs</th><td><span style="width:23.6%"></span></td><td>11,8 ms</td></tr>
+</table>
+</section>
+
+<section class="large jeune">
+<h2>Un projet jeune</h2>
+<p>L'End, la météo et les structures manquent encore. <a href="Limites-connues.html">Lisez les limites connues</a> avant d'ouvrir un serveur au public.</p>
+</section>
+</main>

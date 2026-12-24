@@ -1,43 +1,9 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.accueil %}{{ site.title }}{% else %}{{ page.title }} – {{ site.title }}{% endif %}</title>
-<meta name="description" content="{{ site.description }}">
-<meta property="og:title" content="{{ page.title | default: site.title }}">
-<meta property="og:description" content="{{ site.description }}">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="{{ '/assets/bloc.svg' | relative_url }}">
-<link rel="preload" href="{{ '/assets/rubik.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
-</head>
-<body>
-<a class="saut" href="#contenu">Aller au contenu</a>
-{%- capture menu -%}
-{%- for g in site.data.menu %}
-<p>{{ g.groupe }}</p>
-<ul>
-{%- for p in g.pages %}
-<li><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.nom }}</a></li>
-{%- endfor %}
-</ul>
-{%- endfor %}
-{%- endcapture %}
-<header>
-<a class="marque" href="{{ '/' | relative_url }}"><img src="{{ '/assets/bloc.svg' | relative_url }}" alt="" width="32" height="32">Wiki Bedrokia</a>
-<nav class="large" aria-label="Pages du wiki">{{ menu }}</nav>
-<details class="petit"><summary>Menu</summary><nav aria-label="Pages du wiki">{{ menu }}</nav></details>
-</header>
+---
+layout: base
+---
+<div class="doc">
+<nav class="menu cote" aria-label="Documentation">{% include menu.html %}</nav>
 <main id="contenu">
-{% if page.accueil %}
-<section class="ouverture">
-<h1>Lancez votre serveur Bedrokia</h1>
-<p>Installer, régler et faire tourner Bedrokia et son proxy sur Pterodactyl.</p>
-<p class="actions"><a href="{{ '/Installation-de-l-egg.html' | relative_url }}">Installer Bedrokia</a> <a href="{{ '/Installation-du-proxy.html' | relative_url }}">Installer le proxy</a></p>
-<img src="{{ '/assets/terrain.svg' | relative_url }}" alt="">
-</section>
-{% endif %}
 <article>
 {{ content
  | replace: '<table>', '<div class="tableau" tabindex="0"><table>' | replace: '</table>', '</table></div>'
@@ -47,10 +13,17 @@
  | replace: '<p>[!WARNING]</p>', '<p class="avis attention">Attention</p>'
  | replace: '<p>[!CAUTION]</p>', '<p class="avis danger">Danger</p>' }}
 </article>
-<footer>
-<p><a href="https://github.com/Bedrokia/bedrokia-wiki/edit/main/docs/{{ page.path }}">Modifier cette page</a> <a href="https://github.com/Bedrokia/bedrokia">Code de Bedrokia</a> <a href="https://github.com/Bedrokia/bedrokia-proxy">Code du proxy</a> <a href="https://discord.gg/C2VTugEMMa">Discord</a></p>
-<p>Licence Apache 2.0. Projet non affilié à Mojang ni à Microsoft.</p>
-</footer>
+<p class="modifier"><a href="https://github.com/Bedrokia/bedrokia-wiki/edit/main/docs/{{ page.path }}">Modifier cette page sur GitHub</a></p>
 </main>
-</body>
-</html>
+<nav class="sommaire" aria-label="Sur cette page" hidden><p>Sur cette page</p></nav>
+</div>
+<script>
+const titres = document.querySelectorAll('article h2[id]'), sommaire = document.querySelector('.sommaire');
+if (titres.length > 1) {
+  for (const t of titres) {
+    const a = document.createElement('a');
+    a.href = '#' + t.id; a.textContent = t.textContent; sommaire.append(a);
+  }
+  sommaire.hidden = false;
+}
+</script>

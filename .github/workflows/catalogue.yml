@@ -1,0 +1,67 @@
+name: Catalogue
+# L'étiquette « publier » ajoute un dépôt au catalogue ; la retirer l'enlève. Seule l'équipe peut poser une étiquette.
+# Le texte des tickets vient d'inconnus : ne jamais l'écrire dans un « run ». outils/catalogue.py le lit et le contrôle.
+on:
+  issues:
+    types: [opened, labeled, unlabeled]
+permissions: {}
+jobs:
+  a-verifier:
+    if: github.event.action == 'opened' && startsWith(github.event.issue.title, '[Dépôt]')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      N: ${{ github.event.issue.number }}
+    steps:
+      - run: |
+          gh label create "publier" --color 7c3aed --description "Ajoute au catalogue du site" --force
+          gh label create "à vérifier" --color f5b94f --description "Dépôt à relire" --force
+          gh issue edit "$N" --add-label "à vérifier"
+  catalogue:
+    if: github.event.action != 'opened' && github.event.label.name == 'publier'
+    runs-on: ubuntu-latest
+    concurrency: catalogue-${{ github.event.issue.number }}
+    permissions:
+      contents: write
+      issues: write
+      pages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      N: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: maj
+        # Deux dépôts validés en même temps : le second repart de la dernière version et réessaie.
+        run: |
+          git config user.name "Nexiumpvp2"
+          git config user.email "208142810+Nexiumpvp2@users.noreply.github.com"
+          for essai in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 outils/catalogue.py
+            git diff --quiet && exit 0
+            git commit -qam "Catalogue : dépôt n° $N"
+            if git push -q origin HEAD:main; then
+              echo "change=oui" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
+      - if: failure() && steps.maj.outputs.erreur
+        env:
+          ERREUR: ${{ steps.maj.outputs.erreur }}
+        run: gh issue comment "$N" --body "Pas encore publié. $ERREUR Corrigez la demande ; un responsable retirera puis remettra l'étiquette « publier »."
+      # Un envoi fait par Actions ne relance pas GitHub Pages tout seul.
+      - if: steps.maj.outputs.change
+        run: gh api -X POST "repos/$GH_REPO/pages/builds"
+      - if: steps.maj.outputs.change && github.event.action == 'labeled'
+        run: |
+          gh issue edit "$N" --remove-label "à vérifier" || true
+          gh issue comment "$N" --body "Publié dans le catalogue : https://bedrokia.github.io/bedrokia-wiki/Catalogue.html"
