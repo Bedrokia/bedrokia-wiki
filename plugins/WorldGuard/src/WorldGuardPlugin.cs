@@ -70,7 +70,7 @@ public sealed class WorldGuardPlugin : Plugin
         _protection.Register(Events);
     }
 
-    /// <summary>Pour les plugins qui changent des blocs sans événement ; AntaCore l'appelle par son nom (BlockEvents.Region).
+    /// <summary>Pour les plugins qui changent des blocs sans événement (appelée par son nom).
     /// Vrai, et le joueur est prévenu, si ce drapeau lui est refusé ici.</summary>
     public bool Refused(BedrockConnection player, int x, int y, int z, string flag) => _protection?.Refused(player, x, y, z, flag) == true;
 

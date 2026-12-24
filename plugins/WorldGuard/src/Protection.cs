@@ -14,7 +14,7 @@ public sealed class Protection(WorldGuardPlugin plugin)
     // Sans effet sur un bloc : les laisser aux autres plugins (menus à la boussole...).
     private static readonly Regex Harmless = new("compass$|:clock$|book$|_sword$|ender_pearl$|:bow$|crossbow$|:shield$|fishing_rod$|snowball$|splash_potion$|lingering_potion$", RegexOptions.Compiled);
 
-    // Sans effet au clic pour le moteur, mais AntaCore les laboure dès cet événement, avant ItemUse.
+    // Sans effet au clic pour le moteur, mais un autre plugin peut les labourer dès cet événement, avant ItemUse.
     private static readonly Regex Ground = new(":(grass_block|dirt|grass_path|farmland)$", RegexOptions.Compiled);
     // Ce qu'un projectile casse ou allume.
     private static readonly Regex Fragile = new("decorated_pot|:tnt$|campfire$|candle", RegexOptions.Compiled);
