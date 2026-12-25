@@ -22,11 +22,11 @@ def chunks(c):
         return "– | –"
     return f"{fr(moyenne(c,'chunks_par_s'))} | {fr(moyenne(c,'zone_recue_pourcent'),0)} %"
 
-lignes = ["| Scénario | TPS | MSPT moyen | p95 | p99 | Pire tick hors sauvegarde | Tick de sauvegarde (avant correction) | CPU (100 % = 1 cœur) | RAM max | Chunks générés/s | Zone reçue par les explorateurs | Données de jeu |",
-          "|" + "---|" * 12]
+lignes = ["| Scénario | TPS | MSPT moyen | p95 | p99 | Pire tick hors sauvegarde | CPU (100 % = 1 cœur) | RAM max | Chunks générés/s | Zone reçue par les explorateurs | Données de jeu |",
+          "|" + "---|" * 11]
 for c in essais:
     lignes.append(f"| {nom(c)} | {fr(moyenne(c,'tps'),2)} | {fr(moyenne(c,'mspt_moyen'))} ms | {fr(moyenne(c,'mspt_p95'))} ms | {fr(moyenne(c,'mspt_p99'))} ms "
-                  f"| {fr(pire(c,'mspt_max_hors_sauvegarde'))} ms | {fr(pire(c,'tick_sauvegarde_ms'),0)} ms | {fr(moyenne(c,'cpu_pourcent_1_coeur'),0)} % "
+                  f"| {fr(pire(c,'mspt_max_hors_sauvegarde'))} ms | {fr(moyenne(c,'cpu_pourcent_1_coeur'),0)} % "
                   f"| {fr(pire(c,'ram_max_mo'),0)} Mo | {chunks(c)} | {fr(moyenne(c,'debit_total_ko_s'),0)} Ko/s |")
 
 def barres(fichier, titre, cles, champ, unite, n=1):
@@ -46,7 +46,6 @@ joueurs = [c for c in essais if not c[1] and not c[2]]
 barres("mspt-joueurs.svg", "Temps moyen d'un tick selon les joueurs (limite : 50 ms)", joueurs, "mspt_moyen", "ms")
 barres("cpu.svg", "CPU utilisé (100 % = un cœur entier)", list(essais), "cpu_pourcent_1_coeur", "%", 0)
 barres("chunks.svg", "Part de la zone visible reçue par les explorateurs", [c for c in essais if c[2]], "zone_recue_pourcent", "%", 0)
-barres("sauvegarde.svg", "Durée du tick de sauvegarde automatique, une fois par minute", list(essais), "tick_sauvegarde_ms", "ms", 0)
 
 page = racine / "docs/Performances.md"
 texte = page.read_text(encoding="utf8")

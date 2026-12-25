@@ -23,7 +23,7 @@ Mesures du **24 décembre 2026**, Bedrokia **0.1.36**, avec le vrai moteur et de
 | 100 joueurs, 200 mobs et 10 explorateurs | **18 ms**, 2,2 cœurs, 1 Go |
 | Génération de terrain | **45 à 50 chunks par seconde** pour tout le serveur, avec 4 cœurs |
 
-La **sauvegarde automatique**, qui figeait le jeu un instant, est **corrigée depuis la 0.1.37**. Reste un point faible : la **génération** ne suit pas plusieurs joueurs qui foncent vers du terrain neuf.
+Un point faible à connaître : la **génération** ne suit pas plusieurs joueurs qui foncent vers du terrain neuf.
 
 ![Temps d'un tick selon les joueurs](images/mspt-joueurs.svg)
 
@@ -40,17 +40,9 @@ Ce sont des **estimations** tirées de ces mesures, à vérifier avec de vrais j
 
 La RAM a atteint 1 Go en une minute d'exploration intense. Une exploration plus longue n'a pas été mesurée.
 
-## La sauvegarde automatique, corrigée en 0.1.37
+## La sauvegarde automatique
 
-En 0.1.36, tous les chunks modifiés étaient compressés pendant un seul tick. Le jeu se figeait une fois par minute : 1,1 à 1,6 seconde sur du terrain déjà généré, jusqu'à 7 secondes avec 5 explorateurs ou plus.
-
-Depuis la **0.1.37**, le tick prend seulement une copie rapide des chunks. La compression et l'écriture sur le disque se font **à côté du jeu**. Mettez à jour pour en profiter.
-
-> [!NOTE]
->
-> La nouvelle durée n'a **pas encore été mesurée**. Dans le tableau plus bas, les colonnes TPS, MSPT moyen et tick de sauvegarde datent d'avant la correction.
-
-Entre deux sauvegardes, le pire tick mesuré est de 34 ms, sous la limite de 50 ms.
+Depuis la **0.1.37**, le monde est compressé et écrit sur le disque **à côté du jeu**, et non plus pendant un tick. Les mesures de cette page datent de la 0.1.36 : l'effet de ce changement n'y figure pas.
 
 ## L'exploration
 
@@ -66,26 +58,26 @@ Moyenne de deux passages ; pour les « pires » valeurs et la RAM, le plus mauva
 
 <!-- tableau -->
 
-| Scénario | TPS | MSPT moyen | p95 | p99 | Pire tick hors sauvegarde | Tick de sauvegarde (avant correction) | CPU (100 % = 1 cœur) | RAM max | Chunks générés/s | Zone reçue par les explorateurs | Données de jeu |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 20 joueurs | 19,66 | 6,1 ms | 7,2 ms | 8,9 ms | 33,5 ms | 1123 ms | 16 % | 385 Mo | – | – | 57 Ko/s |
-| 50 joueurs | 19,56 | 7,5 ms | 8,6 ms | 10,6 ms | 18,8 ms | 1414 ms | 21 % | 391 Mo | – | – | 236 Ko/s |
-| 100 joueurs | 19,55 | 9,5 ms | 11,5 ms | 13,6 ms | 28,7 ms | 1483 ms | 28 % | 429 Mo | – | – | 878 Ko/s |
-| 200 joueurs | 19,52 | 11,8 ms | 14,2 ms | 17,5 ms | 24,3 ms | 1566 ms | 39 % | 457 Mo | – | – | 3332 Ko/s |
-| 20 joueurs + 100 mobs | 19,66 | 6,9 ms | 8,4 ms | 10,6 ms | 14,6 ms | 1105 ms | 18 % | 387 Mo | – | – | 87 Ko/s |
-| 20 joueurs + 300 mobs | 19,65 | 7,4 ms | 9,0 ms | 10,5 ms | 13,7 ms | 1161 ms | 20 % | 395 Mo | – | – | 137 Ko/s |
-| 20 joueurs + 50 mobs + 2 explorateurs | 18,97 | 9,9 ms | 10,0 ms | 11,7 ms | 19,1 ms | 3420 ms | 83 % | 614 Mo | 20,3 | 98 % | 164 Ko/s |
-| 10 explorateurs | 18,06 | 6,6 ms | 2,8 ms | 4,1 ms | 7,5 ms | 6817 ms | 200 % | 980 Mo | 45,2 | 4 % | 30 Ko/s |
-| 20 explorateurs | 17,98 | 7,4 ms | 3,7 ms | 5,7 ms | 9,1 ms | 7149 ms | 202 % | 1029 Mo | 44,5 | 2 % | 24 Ko/s |
-| 50 joueurs + 100 mobs + 5 explorateurs | 17,95 | 15,6 ms | 13,9 ms | 17,9 ms | 26,5 ms | 7228 ms | 218 % | 1012 Mo | 50,5 | 39 % | 488 Ko/s |
-| 100 joueurs + 200 mobs + 10 explorateurs | 17,94 | 18,0 ms | 17,4 ms | 20,8 ms | 34,2 ms | 7065 ms | 224 % | 1020 Mo | 46,5 | 3 % | 1057 Ko/s |
+| Scénario | TPS | MSPT moyen | p95 | p99 | Pire tick hors sauvegarde | CPU (100 % = 1 cœur) | RAM max | Chunks générés/s | Zone reçue par les explorateurs | Données de jeu |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 20 joueurs | 19,66 | 6,1 ms | 7,2 ms | 8,9 ms | 33,5 ms | 16 % | 385 Mo | – | – | 57 Ko/s |
+| 50 joueurs | 19,56 | 7,5 ms | 8,6 ms | 10,6 ms | 18,8 ms | 21 % | 391 Mo | – | – | 236 Ko/s |
+| 100 joueurs | 19,55 | 9,5 ms | 11,5 ms | 13,6 ms | 28,7 ms | 28 % | 429 Mo | – | – | 878 Ko/s |
+| 200 joueurs | 19,52 | 11,8 ms | 14,2 ms | 17,5 ms | 24,3 ms | 39 % | 457 Mo | – | – | 3332 Ko/s |
+| 20 joueurs + 100 mobs | 19,66 | 6,9 ms | 8,4 ms | 10,6 ms | 14,6 ms | 18 % | 387 Mo | – | – | 87 Ko/s |
+| 20 joueurs + 300 mobs | 19,65 | 7,4 ms | 9,0 ms | 10,5 ms | 13,7 ms | 20 % | 395 Mo | – | – | 137 Ko/s |
+| 20 joueurs + 50 mobs + 2 explorateurs | 18,97 | 9,9 ms | 10,0 ms | 11,7 ms | 19,1 ms | 83 % | 614 Mo | 20,3 | 98 % | 164 Ko/s |
+| 10 explorateurs | 18,06 | 6,6 ms | 2,8 ms | 4,1 ms | 7,5 ms | 200 % | 980 Mo | 45,2 | 4 % | 30 Ko/s |
+| 20 explorateurs | 17,98 | 7,4 ms | 3,7 ms | 5,7 ms | 9,1 ms | 202 % | 1029 Mo | 44,5 | 2 % | 24 Ko/s |
+| 50 joueurs + 100 mobs + 5 explorateurs | 17,95 | 15,6 ms | 13,9 ms | 17,9 ms | 26,5 ms | 218 % | 1012 Mo | 50,5 | 39 % | 488 Ko/s |
+| 100 joueurs + 200 mobs + 10 explorateurs | 17,94 | 18,0 ms | 17,4 ms | 20,8 ms | 34,2 ms | 224 % | 1020 Mo | 46,5 | 3 % | 1057 Ko/s |
 
 <!-- fin -->
 
 - **Joueurs** : marchent dans une zone de 28 × 28 chunks déjà générée et enregistrée, distance de vue 8.
 - **Mobs** : zombies, squelettes, araignées, vaches, moutons, loups, cochons et poules, de nuit, près des joueurs.
 - **Explorateurs** : avancent tout droit à 10 blocs par seconde, uniquement vers du terrain à générer.
-- **MSPT moyen** : comprend le tick de sauvegarde. C'est pourquoi il peut dépasser le p95.
+- **TPS et MSPT moyen** : comprennent la sauvegarde de la 0.1.36, plus lente. C'est pourquoi le MSPT moyen peut dépasser le p95.
 - **Zone reçue** : part des chunks visibles déjà arrivés, en moyenne. À 100 %, tout s'affiche.
 - **Données de jeu** : total envoyé à tous les joueurs, après compression, avant chiffrement et en-têtes réseau.
 
